@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CSS Selectors</title>
+
+    <style>
+
+        /* =====================================================
+           1. BASIC SELECTORS
+           ===================================================== */
+
+        /* ---------------- TAG SELECTOR ----------------
+           Selects elements using their tag name.
+        */
+
+        h1 {
+            color: red;
+        }
+
+
+        /* ---------------- ID SELECTOR ----------------
+           ID should be unique.
+           Uses # followed by ID name.
+        */
+
+        #heading {
+            color: aqua;
+        }
+
+
+        /* ---------------- CLASS SELECTOR ----------------
+           Class can be used multiple times.
+           Uses . followed by class name.
+        */
+
+        .heading-text {
+            color: rgb(129, 110, 86);
+            font-size: 40px;
+            font-family: "Times New Roman", Times, serif;
+            background-color: rgb(193, 227, 126);
+            text-transform: uppercase;
+        }
+
+        .sub-text {
+            color: blueviolet;
+        }
+
+        .normal-text {
+            color: salmon;
+        }
+
+
+        /* ---------------- ATTRIBUTE / TYPE SELECTOR ----------------
+           Selects elements based on their type attribute.
+        */
+
+        input[type="text"] {
+            background-color: lightyellow;
+            border: 2px solid orange;
+        }
+
+        input[type="password"] {
+            background-color: lightpink;
+            border: 2px solid red;
+        }
+
+        input[type="email"] {
+            background-color: lightblue;
+            border: 2px solid blue;
+        }
+
+
+        /* ---------------- ATTRIBUTE SELECTOR ----------------
+           
+           ^=  starts with
+           *=  contains
+           $=  ends with
+        */
+
+        /* href starts with https: */
+
+        a[href^="https:"] {
+            color: #FFD51E;
+            font-weight: 900;
+        }
+
+        /* href contains google */
+
+        a[href*="google"] {
+            text-decoration: underline;
+        }
+
+        /* href ends with .com */
+
+        a[href$=".com"] {
+            font-style: italic;
+        }
+
+
+        /* ---------------- GROUP SELECTOR ----------------
+           Multiple selectors can share the same CSS.
+        */
+
+        h2,
+        h3,
+        p {
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* ---------------- UNIVERSAL SELECTOR ----------------
+           Selects every HTML element.
+        */
+
+        /*
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        */
+
+
+        /* =====================================================
+           2. COMBINATORS
+           ===================================================== */
+
+
+        /* ---------------- DESCENDANT SELECTOR ----------------
+           Selects all <p> elements inside .parent.
+        */
+
+        .parent p {
+            color: green;
+        }
+
+
+        /* ---------------- CHILD SELECTOR ----------------
+           Selects only direct children.
+        */
+
+        .parent > p {
+            background-color: lightgreen;
+        }
+
+
+        /* ---------------- ADJACENT SIBLING ----------------
+           Selects the immediate next sibling.
+        */
+
+        .first + p {
+            color: purple;
+        }
+
+
+        /* ---------------- GENERAL SIBLING ----------------
+           Selects all following siblings.
+        */
+
+        .first ~ p {
+            font-size: 18px;
+        }
+
+
+        /* =====================================================
+           3. PSEUDO-CLASSES
+           ===================================================== */
+
+
+        /* Link */
+
+        .link-example:link {
+            color: blue;
+        }
+
+
+        /* Visited */
+
+        .link-example:visited {
+            color: purple;
+        }
+
+
+        /* Hover */
+
+        .link-example:hover {
+            color: red;
+        }
+
+
+        /* Active */
+
+        .link-example:active {
+            color: green;
+        }
+
+
+        /* Focus */
+
+        input:focus {
+            outline: 3px solid orange;
+        }
+
+
+        /* First Child */
+
+        .list li:first-child {
+            color: red;
+        }
+
+
+        /* Last Child */
+
+        .list li:last-child {
+            color: blue;
+        }
+
+
+        /* Nth Child */
+
+        .list li:nth-child(2) {
+            color: green;
+        }
+
+
+        /* Odd */
+
+        .list li:nth-child(odd) {
+            background-color: #eeeeee;
+        }
+
+
+        /* Even */
+
+        .list li:nth-child(even) {
+            background-color: #dddddd;
+        }
+
+
+        /* Checked */
+
+        input[type="checkbox"]:checked {
+            accent-color: green;
+        }
+
+
+        /* Not */
+
+        .list li:not(:first-child) {
+            border-left: 3px solid orange;
+        }
+
+
+        /* Has */
+
+        .box:has(p) {
+            border: 2px solid black;
+            padding: 10px;
+        }
+
+
+        /* Root */
+
+        :root {
+            --main-color: darkblue;
+        }
+
+
+        /* =====================================================
+           4. PSEUDO-ELEMENTS
+           ===================================================== */
+
+
+        /* First Letter */
+
+        .pseudo-text::first-letter {
+            color: red;
+            font-size: 40px;
+        }
+
+
+        /* First Line */
+
+        .pseudo-line::first-line {
+            font-weight: bold;
+            color: blue;
+        }
+
+
+        /* Before */
+
+        .before-example::before {
+            content: "👉 ";
+        }
+
+
+        /* After */
+
+        .after-example::after {
+            content: " ✔";
+            color: green;
+        }
+
+
+        /* Selection */
+
+        .selection-example::selection {
+            background-color: yellow;
+            color: red;
+        }
+
+
+        /* Marker */
+
+        .marker-example li::marker {
+            color: red;
+        }
+
+
+        /* Placeholder */
+
+        input::placeholder {
+            color: gray;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         1. BASIC SELECTORS
+         ===================================================== -->
+
+
+    <h1>Tag Selector</h1>
+
+
+    <h2 id="heading">
+        ID Selector
+    </h2>
+
+
+    <h2 class="heading-text">
+        Class Selector
+    </h2>
+
+
+    <p class="sub-text">
+        This is a sub text.
+    </p>
+
+
+    <p class="normal-text">
+        This is a normal text.
+    </p>
+
+
+
+    <!-- =====================================================
+         ATTRIBUTE SELECTOR
+         ===================================================== -->
+
+    <h2>Attribute Selector</h2>
+
+
+    <input
+        type="text"
+        placeholder="Enter username"
+    >
+
+    <br><br>
+
+
+    <input
+        type="password"
+        placeholder="Enter password"
+    >
+
+    <br><br>
+
+
+    <input
+        type="email"
+        placeholder="Enter email"
+    >
+
+    <br><br>
+
+
+    <!-- Hyperlink Attribute Selector -->
+
+    <a href="https://google.com">
+        Google
+    </a>
+
+    <br><br>
+
+
+    <a href="http://example.com">
+        Example
+    </a>
+
+
+
+    <!-- =====================================================
+         GROUP SELECTOR
+         ===================================================== -->
+
+    <h2>Group Selector</h2>
+
+    <h3>Heading using Group Selector</h3>
+
+    <p>
+        Paragraph using Group Selector.
+    </p>
+
+
+
+    <!-- =====================================================
+         2. COMBINATORS
+         ===================================================== -->
+
+    <h2>Combinators</h2>
+
+
+    <!-- Descendant + Child -->
+
+    <div class="parent">
+
+        <p>
+            Direct child paragraph
+        </p>
+
+        <div>
+
+            <p>
+                Nested paragraph
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Adjacent + General Sibling -->
+
+    <p class="first">
+        First Paragraph
+    </p>
+
+    <p>
+        Adjacent Sibling
+    </p>
+
+    <p>
+        General Sibling
+    </p>
+
+    <p>
+        General Sibling
+    </p>
+
+
+
+    <!-- =====================================================
+         3. PSEUDO-CLASSES
+         ===================================================== -->
+
+    <h2>Pseudo Classes</h2>
+
+
+    <!-- Link / Visited / Hover / Active -->
+
+    <a
+        href="https://google.com"
+        class="link-example"
+    >
+        Hover / Visit / Active Link
+    </a>
+
+    <br><br>
+
+
+    <!-- Focus -->
+
+    <input
+        type="text"
+        placeholder="Click here and focus"
+    >
+
+    <br><br>
+
+
+
+    <!-- First-child / Last-child / nth-child -->
+
+    <ul class="list">
+
+        <li>First Item</li>
+
+        <li>Second Item</li>
+
+        <li>Third Item</li>
+
+        <li>Fourth Item</li>
+
+        <li>Fifth Item</li>
+
+    </ul>
+
+
+
+    <!-- Checked -->
+
+    <input type="checkbox">
+
+    Accept Terms
+
+
+
+    <!-- Has -->
+
+    <div class="box">
+
+        <p>
+            This box contains a paragraph.
+        </p>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         4. PSEUDO-ELEMENTS
+         ===================================================== -->
+
+
+    <h2>Pseudo Elements</h2>
+
+
+    <!-- First Letter -->
+
+    <p class="pseudo-text">
+        This paragraph demonstrates the first-letter pseudo-element.
+    </p>
+
+
+    <!-- First Line -->
+
+    <p class="pseudo-line">
+        This paragraph demonstrates the first-line pseudo-element.
+        The first line will have different styling.
+    </p>
+
+
+    <!-- Before -->
+
+    <p class="before-example">
+        This text has content before it.
+    </p>
+
+
+    <!-- After -->
+
+    <p class="after-example">
+        This text has content after it.
+    </p>
+
+
+    <!-- Selection -->
+
+    <p class="selection-example">
+        Select this text with your mouse.
+    </p>
+
+
+    <!-- Marker -->
+
+    <ul class="marker-example">
+
+        <li>HTML</li>
+
+        <li>CSS</li>
+
+        <li>JavaScript</li>
+
+    </ul>
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+•	Selector:
+	Selector is a method to target an html element to apply css.
+	Syntax:
+         Selector{
+                  css Properties
+        }
+	Types:
+1.	Basic Selector
+a.	Tag Selector
+•	Targeting an HTML element using its tag name.
+•	Syntax:
+
+Tag{
+           }
+b.	Id Selector:
+•	Selecting an html element by using attributes “ id ”.
+•	Used to identify an HTML element by providing unique identification.
+•	It should not duplicated.
+•	Uses # to identify element.
+c.	Class Selector
+•	Selecting an HTML element by using “ class ” attribute.
+•	Class can be duplicated and can be used for any number of times.
+•	Creating the sub class is allowed.
+•	Uses “ . ” followed by class name
+•	Syntax:
+.class_name{
+
+}
+<tag class=” class_name ”> Content </tag>
+d.	Attribute Selector:
+e.	Type Selector:
+•	Selecting an html element by using its “ type ” attribute.
+•	
+f.	Group Selector
+g.	Universal Selector 
+2.	Combinator
+a.	Descendent
+b.	Child
+c.	Adjacent sibling/next child
+d.	General sibling/ all child Selector
+3.	Pseudo Class
+a.	Link
+b.	Active
+c.	Visited
+d.	Hover
+e.	Focus
+f.	First-child
+g.	Last-child
+h.	Nth-child
+i.	Nth-child(odd/even)
+j.	Has()
+k.	Not()
+l.	Checked
+m.	Root
+
+4.	Pseudo Element
+a.	First-letter
+b.	First-line
+c.	Before
+d.	After
+e.	Selection
+f.	marker
+g.	placeholder
